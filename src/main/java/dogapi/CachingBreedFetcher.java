@@ -21,9 +21,10 @@ public class CachingBreedFetcher implements BreedFetcher {
     }
 
     @Override
-    public List<String> getSubBreeds(String breed) {
-        if (cache.containsKey(breed)) {
-            return cache.get(breed);
+    public List<String> getSubBreeds(String breed) throws BreedNotFoundException {
+        String key = breed.toLowerCase();
+        if (cache.containsKey(key)) {
+            return cache.get(key);
         }
         try {
             List<String> result = fetcher.getSubBreeds(breed);
@@ -31,6 +32,7 @@ public class CachingBreedFetcher implements BreedFetcher {
             cache.put(breed, result);
             return result;
         } catch (BreedNotFoundException e) {
+            callsMade++;
             throw e;
         }
     }
