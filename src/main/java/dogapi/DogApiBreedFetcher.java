@@ -11,7 +11,7 @@ import java.util.*;
 
 /**
  * BreedFetcher implementation that relies on the dog.ceo API.
- * Note that all failures get reported as BreedNotFoundException
+ * Note that all failures get reported as Breed NotFoundException
  * exceptions to align with the requirements of the BreedFetcher interface.
  */
 public class DogApiBreedFetcher implements BreedFetcher {
