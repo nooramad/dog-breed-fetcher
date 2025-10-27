@@ -47,7 +47,5 @@ public class DogApiBreedFetcher implements BreedFetcher {
         } catch (IOException e) {
             throw new BreedNotFoundException("Breed Not Found");
         }
-
-        // return statement included so that the starter code can compile and run.
     }
 }
